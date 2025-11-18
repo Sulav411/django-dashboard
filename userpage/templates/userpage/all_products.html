@@ -1,0 +1,31 @@
+{% extends 'userlayout.html' %}
+
+{% load static %}
+
+{% block title %}
+Homepage
+{% endblock %}
+
+{% block content %}
+ 
+
+<!-- latest product -->
+<div class="container-fluid p-4">
+    <h3 class="text-muted my-2">Latest Products</h3>
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+  {% for item in products %}
+  <div class="col">
+    <div class="card">
+      <img src="{{item.image.url}}" class="card-img-top" alt="...">
+      <div class="card-body">
+        <h5 class="card-title">{{item.product_name}}</h5>
+        <p class="card-text">{{item.Description}}</p>
+        <a href="{% url 'product_details' item.id %}" class="btn btn-warning">View Details</a>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+</div>
+<!-- latest product end -->
+ {% endblock %}

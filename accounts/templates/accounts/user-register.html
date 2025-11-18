@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block title %}
+Login
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-center align-items-center">
+        <div class="col-md-5 p-3 mt-4 shadow-lg">
+            <h2 class="text-center text-muted">Register User</h2>
+             {% for msg in messages %}
+
+            {% if msg.level == DEFAULT_MESSAGE_LEVELS.ERROR %}
+            <div class="alert alert-danger" role="alert">
+                {{msg}}
+            </div>
+            {% endif %}
+        {% endfor %}
+            <form method="post" enctype="multipart/form-data" >
+                {% csrf_token %}
+                {{ form|crispy }}
+                <input type="submit" class="btn btn-primary mt-2" value="Register">
+            </form>
+            <p class="mt-2">
+                ALready have an account?<span><a href="{% url 'login' %}" class="text-decoration-none">Sign up</a></span>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

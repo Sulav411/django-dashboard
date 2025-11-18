@@ -1,0 +1,44 @@
+{% extends 'userlayout.html' %}
+
+{% block title %}
+admin || product
+{% endblock %}
+
+
+{% block content %}
+    
+    <!-- table start -->
+
+        <table class="table table-striped">
+  <thead>
+    <tr>
+        <th scope="col">Product Image</th>
+      <th scope="col">Product Name</th>
+      <th scope="col">Description</th>
+      <th scope="col">Price</th> 
+      <th scope="col">Category</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in cart %}
+    <tr>
+      <td>
+        <img src="{{item.product.image.url}}" alt="{{items.product_name}}" width="100px" height="100px">
+      </td>
+      <td>{{item.product.product_name}}</td>
+      <td>{{item.product.description}}</td>
+      <td>{{item.product.price}}</td>
+      <td>{{item.product.category.category_name}}</td>
+      <td>
+        <a href="#" class="btn btn-primary">Order Now</a>
+        <a href="#" class="btn btn-success">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+     </div>
+{% endblock %}
+
+    

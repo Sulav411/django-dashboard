@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}
+admin || product
+{% endblock %}
+
+
+{% block content %}
+    
+    <!-- table start -->
+    <div class="container-fluid mx-2">
+       <h1 class="text-center text-muted mt-5">All Products.</h1>
+       {% for msg in messages %}
+
+            {% if msg.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+            <div class="alert alert-danger" role="alert">
+                {{msg}}
+            </div>
+            {% endif %}
+        {% endfor %}
+
+<div class="d-flex justify-content-end me-4">
+  <a href="{% url 'add-product'  %}" class="btn btn-primary">Add Products</a>
+</div>
+
+        <table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">Product Name</th>
+      <th scope="col">Product Image</th>
+      <th scope="col">Description</th>
+      <th scope="col">Price</th> 
+      <th scope="col">Category</th>
+      <th scope="col">Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for items in products %}
+    <tr>
+      <td>{{items.product_name}}</td>
+      <td>
+        <img src="{{items.image.url}}" alt="{{items.product_name}}" width="100px" height="100px">
+      </td>
+      <td>{{items.description}}</td>
+      <td>{{items.price}}</td>
+      <td>{{items.category.category_name}}</td>
+      <td>
+        <a href="{% url 'update-product' items.id %}" class="btn btn-primary">Edit</a>
+        <a href="{% url 'delete-product' items.id %}" class="btn btn-success">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+     </div>
+{% endblock %}
+
+    

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block title %}
+Admin || Edit-Product
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="d-flex justify-content-center align-items-center">
+        <div class="col-md-5 p-3 mt-4 shadow-lg">
+            <h2 class="text-center text-muted">Update Product</h2>
+            <form method="post" enctype="multipart/form-data" >
+                {% csrf_token %}
+                {{ form|crispy }}
+                <input type="submit" class="btn btn-primary mt-2" value="Update Product">
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

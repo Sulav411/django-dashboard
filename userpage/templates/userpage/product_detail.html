@@ -1,0 +1,30 @@
+{% extends 'userlayout.html' %}
+
+{% load static %}
+
+{% block title %}
+Homepage
+{% endblock %}
+
+{% block content %}
+ 
+
+<!-- latest product -->
+<div class="container p-4">
+    <div class="card mb-3" style="max-width: 1500px;">
+      <div class="row g-0">
+        <div class="col-md-4">
+            <img src="{{product.image.url}}" class="img-fluid rounded-start" alt="{{product.product_name}}">
+        </div>
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-title">{{product.product_name}}</h5>
+                <p class="card-text">{{product.category.categroy_name}}</p>
+                <a href="{% url 'add-to-cart' product.id%}" class="btn btn-success">Add to Cart</a>
+            </div>
+        </div>
+      </div>
+    </div>
+</div>
+<!-- latest product end -->
+ {% endblock %}
