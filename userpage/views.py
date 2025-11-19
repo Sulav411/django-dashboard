@@ -50,3 +50,9 @@ def show_cart_items(request):
     return render(request,"userpage/cart_items.html",{
         "cart": cart
     })
+
+def delete_cart_product(request,cart_id):
+    cart_item = Cart.objects.get(id=cart_id)
+    cart_item.delete()
+    messages.add_message(request,messages.SUCCESS,'product has been deleted successfully!')
+    return redirect('all-cart-items')
