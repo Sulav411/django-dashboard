@@ -5,6 +5,8 @@ from .forms import CategoryForm
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from accounts.auth import admin_only
+from userpage.forms import OrderForm
+from userpage.models import Order,Cart,User
 
 # Create your views here.
 
@@ -130,3 +132,68 @@ def update_categories(request,category_id):
    return  render(request,"product/update_categories.html",{
        "form":CategoryForm(instance=category)
    })
+
+# @login_required
+# def show_all_orders(request,item_id,product_id):
+#      user = request.user
+#      product = Product.objects.get(id=product_id)
+#      cart = Cart.objects.get(id=item_id)
+
+#      if request.method == "POST":
+#         form = OrderForm(request.POST)
+#         if form.is_valid():
+#             data = form.cleaned_data
+#             quantity = data['quantity']
+#             address = data['address']
+#             phone = data['phone']
+#             payment_method = data['payment_method']
+#             total_price = product.price * quantity
+#             print(data)
+
+#             order = Order.objects.create(
+#                 product = product,
+#                 user = user,
+#                 quantity = quantity,
+#                 address = address,
+#                 phone = phone,
+#                 payment_method = payment_method,
+#                 total_price =total_price
+#             ) 
+
+#             if order.payment_method == "cash":
+#                 cart.delete()
+#                 return redirect('all-cart-items')
+            
+#             elif order.payment_method == 'esewa':
+#                 pass
+
+
+def order_status(request):
+    orders = Order.objects.all().order_by("-id")
+    return render(request,"product/myorders.html",{
+        'orders':orders
+    })
+
+
+def update_order_status(request,order_id,action):
+
+    order = Order.objects.get(id=order_id)
+
+    if action == 'delivered':
+        order.order_status = 'delivered'
+        order.payment_status = 'completed'
+    elif action== 'cancel':
+        order.order_status =  'canceled'
+
+    else:
+        return redirect('order-status')
+    
+    order.save()
+    return redirect('order-status')
+
+
+def customer_list(request):
+    customer = User.objects.filter(is_staff=False)
+    return render(request,"product/customer.html",{
+        'customers': customer
+    })

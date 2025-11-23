@@ -45,10 +45,10 @@
             </a>
           </li>
           <li>
-            <a href="#" class="nav-link text-white text-center"> Customers </a>
+            <a href="{% url 'customer-list' %}" class="nav-link text-white text-center"> Customers </a>
           </li>
           <li>
-            <a href="#" class="nav-link text-white text-center"> Orders </a>
+            <a href="{% url 'order-status' %}" class="nav-link text-white text-center"> Orders </a>
           </li>
         </ul>
         <a href="{% url 'logout' %}" class="btn btn-warning">Logout</a>
